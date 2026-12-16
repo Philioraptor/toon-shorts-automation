@@ -1,0 +1,10 @@
+node_modules/
+.env
+__pycache__/
+*.pyc
+*.wav
+*.mp4
+*.mp3
+toonshorts-skill/
+episodes/**/out/
+daily_posts/out/
