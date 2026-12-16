@@ -12,8 +12,9 @@ jobs:
   publish-reel:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Checkout SHA-256 repository
+        run: |
+          git clone --depth=1 --branch main "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" .
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -35,4 +36,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add schedules/scary_queue.json
           git diff --cached --quiet || git commit -m "chore: mark published scary reel"
-          git push
+          git push origin main
